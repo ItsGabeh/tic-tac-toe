@@ -1,5 +1,6 @@
-import { computed, Injectable, signal } from '@angular/core';
+import { computed, inject, Injectable, signal } from '@angular/core';
 import { Board, PlayerTurnSymbol } from '../types/game.types';
+import { Router } from '@angular/router';
 
 const WIN_LINES = [
     [0,1,2],[3,4,5],[6,7,8], // rows
@@ -17,6 +18,7 @@ const AVALIABLE_CHARACTERS = [
   providedIn: 'root'
 })
 export class GameStateService {
+  router = inject(Router)
   board = signal<Board>(Array(9).fill(""))
   currentPlayerTurnSymbol = signal<PlayerTurnSymbol>("X")
   moves = signal<number>(0)
@@ -29,7 +31,9 @@ export class GameStateService {
   });
   isDraw = computed<boolean>(() => !this.winner() && this.moves() === 9)
 
-  currentCharacterSelected = signal<string>(AVALIABLE_CHARACTERS[0])
+  defaultCharacter = AVALIABLE_CHARACTERS[0]
+  player1SelectedCharacter = signal<string>(this.defaultCharacter)
+  player2SelectedCharacter = signal<string>(this.defaultCharacter)
 
   playCell(index: number) {
     // check if the cell is already plaaced on "X" or "O"
@@ -55,5 +59,10 @@ export class GameStateService {
     this.currentPlayerTurnSymbol.set("X")
     // reset moves to 0
     this.moves.set(0)
+  }
+
+  redirectToGame(){
+    console.log("redirecting to game")
+    this.router.navigateByUrl("/game")
   }
 }

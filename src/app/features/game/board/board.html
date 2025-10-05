@@ -1,6 +1,19 @@
 <section>
 
     <div>
+        <img
+            src="https://api.dicebear.com/9.x/fun-emoji/svg?size=64&seed={{gameStateService.player1SelectedCharacter()}}"
+            alt="character" />
+        <h2>Player 1</h2>
+
+        <img
+            src="https://api.dicebear.com/9.x/fun-emoji/svg?size=64&seed={{gameStateService.player2SelectedCharacter()}}"
+            alt="character" />
+        <h2>Player 2</h2>
+        
+    </div>
+
+    <div>
         <p>Current player {{ gameStateService.currentPlayerTurnSymbol() }}</p>
         @if (gameStateService.winner()) {
             <p>Winner {{ gameStateService.winner() }}</p>

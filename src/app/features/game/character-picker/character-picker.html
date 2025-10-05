@@ -1,7 +1,7 @@
 <section>
-    <form [formGroup]="form">
+    <form [formGroup]="form"  (ngSubmit)="onSubmit()">
         <app-character
-            [characterName]="player1Control.value || gameStateService.currentCharacterSelected()"
+            [characterName]="player1Control.value || gameStateService.defaultCharacter"
         ></app-character>
         <h4>Player 1</h4>
         <mat-form-field>
@@ -15,7 +15,7 @@
         <p>Selected {{ player1Control.value }}</p>
         
         <app-character
-            [characterName]="player2Control.value || gameStateService.currentCharacterSelected()"
+            [characterName]="player2Control.value || gameStateService.defaultCharacter"
         ></app-character>
         <h4>Player 2</h4>
         <mat-form-field>
@@ -27,6 +27,10 @@
             </mat-select>
         </mat-form-field>
         <p>Selected {{ player2Control.value }}</p>
+        <button 
+            matButton="filled"
+            type="submit"
+        >Save</button>
     </form>
     
 
