@@ -7,6 +7,12 @@ const WIN_LINES = [
     [0,4,8],[2,4,6]          // diagonals
   ];
 
+const AVALIABLE_CHARACTERS = [
+  "Destiny", "Brian", "Christopher", "Liam", "Nolan", "Aiden", "Chase",
+  "Luis", "Jack", "Eliza", "Kimberly", "Eden", "Emery", "Liliana", "Leo", "Ryan",
+  "Viviam", "Mackenzie", "Sophia", "Oliver"
+]
+
 @Injectable({
   providedIn: 'root'
 })
@@ -22,6 +28,8 @@ export class GameStateService {
     return null;
   });
   isDraw = computed<boolean>(() => !this.winner() && this.moves() === 9)
+
+  currentCharacterSelected = signal<string>(AVALIABLE_CHARACTERS[0])
 
   playCell(index: number) {
     // check if the cell is already plaaced on "X" or "O"

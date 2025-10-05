@@ -12,5 +12,9 @@ export const routes: Routes = [
     {
         path: 'game',
         loadComponent: () => import('./features/game/board/board').then(m => m.Board)
+    },
+    {
+        path: 'picker',
+        loadComponent: () => import('./features/game/character-picker/character-picker').then(m => m.CharacterPicker)
     }
 ];
