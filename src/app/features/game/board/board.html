@@ -1,35 +1,39 @@
-<section>
+<section class="flex flex-col items-center gap-8 p-4">
 
-    <div>
-        <img
-            src="https://api.dicebear.com/9.x/fun-emoji/svg?size=64&seed={{gameStateService.player1SelectedCharacter()}}"
-            alt="character"
-            [ngClass]="gameStateService.currentPlayerTurnSymbol() === 'X' ? 'selected' : ''" />
-        <h2>Player 1</h2>
-
-        <img
-            src="https://api.dicebear.com/9.x/fun-emoji/svg?size=64&seed={{gameStateService.player2SelectedCharacter()}}"
-            alt="character" 
-            [ngClass]="gameStateService.currentPlayerTurnSymbol() === 'O' ? 'selected' : ''" />
-        <h2>Player 2</h2>
-        
+    <div class="flex justify-between w-full max-w-md">
+        <div class="flex flex-col items-center gap-2">
+            <img
+                src="https://api.dicebear.com/9.x/fun-emoji/svg?size=64&seed={{gameStateService.player1SelectedCharacter()}}"
+                alt="character"
+                [ngClass]="gameStateService.currentPlayerTurnSymbol() === 'X' ? 'border-4 border-red-500' : 'border-4 border-transparent'" />
+            <h2 class="text-lg font-semibold">Player 1 (X)</h2>
+        </div>
+        <div class="flex flex-col items-center gap-2">
+            <img
+                src="https://api.dicebear.com/9.x/fun-emoji/svg?size=64&seed={{gameStateService.player2SelectedCharacter()}}"
+                alt="character" 
+                [ngClass]="gameStateService.currentPlayerTurnSymbol() === 'O' ? 'border-4 border-red-500' : 'border-4 border-transparent'" />
+            <h2 class="text-lg font-semibold">Player 2 (O)</h2>
+        </div>
     </div>
 
-    <div>
-        <p>Current player {{ gameStateService.currentPlayerTurnSymbol() }}</p>
+    <div class="text-center">
+        <p class="text-xl font-medium">Current player: <span class="font-bold text-2xl">{{ gameStateService.currentPlayerTurnSymbol() }}</span></p>
         @if (gameStateService.winner()) {
-            <p>Winner {{ gameStateService.winner() }}</p>
+            <p class="text-2xl font-bold text-green-500 mt-2">Winner: {{ gameStateService.winner() }}!</p>
         } @else if (gameStateService.isDraw()) {
-            <p>Draw</p>
+            <p class="text-2xl font-bold text-yellow-500 mt-2">It's a Draw!</p>
         }
     </div>
 
-    @for (cell of gameStateService.board(); track $index) {
-        <app-cell 
-            [symbol]="cell" 
-            (clicked)="gameStateService.playCell($index)"
-        ></app-cell>
-    }
+    <div class="grid grid-cols-3 grid-rows-3 gap-2">
+        @for (cell of gameStateService.board(); track $index) {
+            <app-cell 
+                [symbol]="cell" 
+                (clicked)="gameStateService.playCell($index)"
+            ></app-cell>
+        }
+    </div>
 
     <button
         matButton="tonal"
