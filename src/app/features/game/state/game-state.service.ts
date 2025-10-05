@@ -39,4 +39,13 @@ export class GameStateService {
     // count a new move
     this.moves.update(moves => moves + 1)
   }
+
+  reset() {
+    // fill the board with empty string
+    this.board.set(Array(9).fill(""))
+    // reset current player symbol to "X"
+    this.currentPlayerTurnSymbol.set("X")
+    // reset moves to 0
+    this.moves.set(0)
+  }
 }

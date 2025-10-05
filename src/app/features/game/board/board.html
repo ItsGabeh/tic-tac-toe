@@ -1,8 +1,23 @@
 <section>
+
+    <div>
+        <p>Current player {{ gameStateService.currentPlayerTurnSymbol() }}</p>
+        @if (gameStateService.winner()) {
+            <p>Winner {{ gameStateService.winner() }}</p>
+        } @else if (gameStateService.isDraw()) {
+            <p>Draw</p>
+        }
+    </div>
+
     @for (cell of gameStateService.board(); track $index) {
         <app-cell 
             [symbol]="cell" 
             (clicked)="gameStateService.playCell($index)"
         ></app-cell>
     }
+
+    <button
+        matButton="tonal"
+        (click)="gameStateService.reset()"
+    >Reset</button>
 </section>
