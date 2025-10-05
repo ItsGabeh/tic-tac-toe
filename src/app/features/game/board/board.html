@@ -1,1 +1,8 @@
-<p>board works!</p>
+<section>
+    @for (cell of gameStateService.board(); track $index) {
+        <app-cell 
+            [symbol]="cell" 
+            (clicked)="gameStateService.playCell($index)"
+        ></app-cell>
+    }
+</section>

@@ -8,5 +8,9 @@ export const routes: Routes = [
     {
         path: '',
         loadComponent: () => import('./features/home/home-page/home-page').then(m => m.HomePage)
+    },
+    {
+        path: 'game',
+        loadComponent: () => import('./features/game/board/board').then(m => m.Board)
     }
 ];

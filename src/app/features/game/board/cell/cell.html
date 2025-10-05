@@ -1,3 +1,6 @@
-<div>
-    <span>X</span>
-</div>
+<button 
+    matButton="outlined"
+    (click)="clicked.emit()"
+>
+    <span>{{ symbol() }}</span>
+</button>
