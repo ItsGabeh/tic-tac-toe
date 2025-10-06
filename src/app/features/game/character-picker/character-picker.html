@@ -1,32 +1,42 @@
-<section>
-    <form [formGroup]="form"  (ngSubmit)="onSubmit()">
+<section class="flex flex-col items-center gap-8 p-4">
+    <div class="flex justify-between w-full max-w-xs">
         <app-character
             [characterName]="player1Control.value || gameStateService.defaultCharacter"
         ></app-character>
-        <h4>Player 1</h4>
-        <mat-form-field>
-            <mat-label>Select a character</mat-label>
-            <mat-select [formControl]="player1Control" name="player1">
-                @for (name of this.AVALIABLE_CHARACTERS; track $index) {
-                    <mat-option [value]="name" >{{ name }}</mat-option>
-                }
-            </mat-select>
-        </mat-form-field>
-        <p>Selected {{ player1Control.value }}</p>
-        
         <app-character
-            [characterName]="player2Control.value || gameStateService.defaultCharacter"
-        ></app-character>
-        <h4>Player 2</h4>
-        <mat-form-field>
-            <mat-label>Select a character</mat-label>
-            <mat-select [formControl]="player2Control" name="player2">
-                @for (name of this.AVALIABLE_CHARACTERS; track $index) {
-                    <mat-option [value]="name" >{{ name }}</mat-option>
-                }
-            </mat-select>
-        </mat-form-field>
-        <p>Selected {{ player2Control.value }}</p>
+                [characterName]="player2Control.value || gameStateService.defaultCharacter"
+            ></app-character>
+    </div>
+
+    <form [formGroup]="form"  (ngSubmit)="onSubmit()" class="flex flex-col items-center w-full max-w-3xl gap-8">
+        <div class="flex justify-between w-full max-w-xl gap-8">
+            <div>
+                <h4 class="text-lg" >Player 1</h4>
+                <mat-form-field>
+                    <mat-label>Select a character</mat-label>
+                    <mat-select [formControl]="player1Control" name="player1">
+                        @for (name of this.AVALIABLE_CHARACTERS; track $index) {
+                            <mat-option [value]="name" >{{ name }}</mat-option>
+                        }
+                    </mat-select>
+                </mat-form-field>
+                <!-- <p>Selected {{ player1Control.value }}</p> -->
+            </div>
+            
+            <div>
+                <h4 class="text-lg">Player 2</h4>
+                <mat-form-field>
+                    <mat-label>Select a character</mat-label>
+                    <mat-select [formControl]="player2Control" name="player2">
+                        @for (name of this.AVALIABLE_CHARACTERS; track $index) {
+                            <mat-option [value]="name" >{{ name }}</mat-option>
+                        }
+                    </mat-select>
+                </mat-form-field>
+                <!-- <p>Selected {{ player2Control.value }}</p> -->
+            </div>
+        </div>
+
         <button 
             matButton="filled"
             type="submit"
