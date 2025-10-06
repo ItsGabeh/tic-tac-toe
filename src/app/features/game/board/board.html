@@ -35,8 +35,14 @@
         }
     </div>
 
-    <button
-        matButton="tonal"
-        (click)="gameStateService.reset()"
-    >Reset</button>
+    <div class="flex gap-4">
+        <button
+            matButton="tonal"
+            (click)="gameStateService.reset()"
+        >Reset</button>
+        <button
+            matButton="tonal"
+            (click)="gameStateService.redirectToHome()"
+        >Home</button>
+    </div>
 </section>

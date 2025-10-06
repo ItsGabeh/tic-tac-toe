@@ -65,4 +65,8 @@ export class GameStateService {
     console.log("redirecting to game")
     this.router.navigateByUrl("/game")
   }
+
+  redirectToHome() {
+    this.router.navigateByUrl("/")
+  }
 }
