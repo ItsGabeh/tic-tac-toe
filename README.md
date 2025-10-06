@@ -1,59 +1,35 @@
-# TicTacToe
+# Juego de Tic-Tac-Toe (Gato) con Angular
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.3.4.
+Este es un sencillo juego de Tic-Tac-Toe (también conocido como Gato o Tres en Raya) construido con Angular. Permite a dos jugadores competir en un tablero clásico de 3x3, este proyecto fue hecho con el fin de mostrar las capacidades de Angular
 
-## Development server
+## ✨ Características
 
-To start a local development server, run:
+- **Pantalla de Inicio:** Una página de bienvenida para comenzar el juego.
+- **Selección de Personaje:** Antes de jugar, cada jugador puede elegir su avatar, generado dinámicamente a través de la API de [DiceBear](https://www.dicebear.com/).
+- **Tablero de Juego Interactivo:** Una interfaz clara que muestra el turno del jugador actual, el tablero y el estado del juego.
+- **Detección de Ganador y Empate:** El juego detecta automáticamente cuándo un jugador ha ganado o si la partida termina en empate.
+- **Reiniciar Partida:** Un botón para limpiar el tablero y comenzar una nueva partida con los mismos personajes.
+- **Volver al Inicio:** Opción para regresar a la pantalla principal y seleccionar nuevos personajes.
 
-```bash
-ng serve
-```
+## 🎮 Cómo Jugar
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+1.  Al iniciar la aplicación, se presenta una pantalla de bienvenida.
+2.  Haz clic en "Start Game" para ir a la pantalla de selección de personajes.
+3.  Cada jugador selecciona su avatar favorito de la lista.
+4.  Una vez que ambos jugadores han elegido, el juego comienza en el tablero de 3x3.
+5.  Los jugadores se turnan para colocar su símbolo ('X' o 'O') en una celda vacía.
+6.  El primer jugador en alinear tres de sus símbolos en horizontal, vertical o diagonal, gana la partida.
+7.  Si el tablero se llena sin que ningún jugador gane, la partida termina en empate.
+8.  Usa el botón **Reset** para jugar de nuevo con los mismos avatares o **Home** para volver a la pantalla de inicio.
 
-## Code scaffolding
+## 🛠️ Tecnologías Utilizadas
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+- **Framework:** [Angular](https://angular.io/)
+- **Estilos:** [Tailwind CSS](https://tailwindcss.com/)
+- **Componentes UI:** [Angular Material](https://material.angular.io/)
+- **Avatares:** [DiceBear API](https://www.dicebear.com/)
+- **Lenguaje:** [TypeScript](https://www.typescriptlang.org/)
 
-```bash
-ng generate component component-name
-```
+---
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+¡Espero que te diviertas jugando!
